@@ -1,90 +1,108 @@
 .secao-especialidade {
-    margin-top: 40px;
-  }
-  
-  .container-titulo {
-    padding: 0 20px;
-  }
-  
-  .container-links-especialidades {
-    padding: 0 20px;
-    text-align: center;
-  }
-  
-  .links-especialidades{
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-top: 20px;
-    text-align: center;
-  }
-  
-  .link-especialidade{
-    text-decoration: none;
-    color: #000;
-    border-bottom: 2px solid #00cad1;
-    margin: 0 10px 10px;
-    font-size: 18px;
-  }
-  
-  .link-especialidade:hover{
-    color: #0d6e71; 
-  }
-  
-  .box-tabela-especialistas {
-    display: flex;
-    height: 240px;
-    padding: 0 20px;
-  }
-  
+  margin-top: 40px;
+}
+
+.container-titulo {
+  padding: 0 20px;
+}
+
+.container-links-especialidades {
+  padding: 0 20px;
+  text-align: center;
+}
+
+.links-especialidades {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  text-align: center;
+  gap: 15px;
+}
+
+.link-especialidade {
+  text-decoration: none;
+  color: var(--cor-texto);
+  border-bottom: 2px solid var(--cor-primaria);
+  margin-bottom: 10px;
+  font-size: 18px;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.link-especialidade:hover {
+  color: var(--cor-secundaria);
+  border-color: var(--cor-secundaria);
+}
+
+.box-tabela-especialistas {
+  display: flex;
+  height: 240px;
+  padding: 0 20px;
+  gap: 20px;
+}
+
+.box-tabela-especialistas img {
+  width: 250px;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.tabela-especialistas {
+  border-spacing: 0;
+  text-align: left;
+  flex: 1;
+  height: 100%;
+}
+
+.tabela-especialistas thead tr {
+  background-color: var(--cor-primaria);
+  color: var(--cor-fundo);
+}
+
+.tabela-especialistas tr {
+  background-color: #f1f1f1;
+  color: #585757;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.tabela-especialistas tbody tr:hover {
+  background-color: #e2e2e2;
+}
+
+.tabela-especialistas tbody tr:nth-of-type(2n + 1):hover {
+  background-color: #bebebe;
+}
+
+.tabela-especialistas tbody tr:nth-of-type(2n + 1) {
+  background-color: #cdcdcd;
+  border: 1px solid #f1f1f1;
+}
+
+.tabela-especialistas th,
+.tabela-especialistas td {
+  padding: 10px;
+}
+
+@media (max-width: 768px) {
   .box-tabela-especialistas img {
-    width: 30%;
-    height: 100%;
-  }
-  
-  .tabela-especialistas {
-    border-spacing: 0;  
-    text-align: left;
-    width: 70%;
-    height: 100%;
-  }
-  
-  .tabela-especialistas thead tr {
-    background-color: #00cad1;
-    color: #fff;
-  }
-  
-  .tabela-especialistas tr {
-    background-color: #f1f1f1;
-    color: #585757;
-    font-weight: 500;
-  }
-  
-  .tabela-especialistas tbody tr:nth-of-type(2n+1) {
-    background-color: #cdcdcd;
-    border: 1px solid #f1f1f1;
-  }
-  
-  .tabela-especialistas th, .tabela-especialistas td  {
-    padding: 10px;
-  }
-  
-  @media (max-width: 768px) {
-  .box-tabela-especialistas img { 
     display: none;
-    }
-  
-    .tabela-especialistas { 
-      width: 100%;
-    }
-  .box-tabela-especialistas { 
+  }
+
+  .tabela-especialistas {
+    width: 100%;
+  }
+  .box-tabela-especialistas {
     height: auto;
     justify-content: center;
-    }
   }
-  
-  @media ( max-width: 425px) {
-  .box-tabela-especialistas { 
+}
+
+@media (max-width: 425px) {
+  .box-tabela-especialistas {
     padding: 0;
-    }
   }
+}

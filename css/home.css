@@ -1,21 +1,22 @@
-#sobre, 
-#especialidades, 
+#sobre,
+#especialidades,
 #contato {
   padding: 40px 20px 0;
-} 
-  
+}
+
 .box-visao-geral {
   position: relative;
-  background-image: url('../assets/recepcao.png');
+  background-color: var(--cor-primaria);
+  background-image: url("../assets/recepcao.png");
   background-repeat: no-repeat;
   background-size: cover;
   width: 100%;
   height: 500px;
 }
 
-.box-visao-geral-titulo{
+.box-visao-geral-titulo {
   height: 100%;
-  color: #fff;
+  color: var(--cor-fundo);
   padding: 10px;
   display: flex;
   align-items: center;
@@ -32,6 +33,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 30px;
 }
 
 .box-sobre h3 {
@@ -44,15 +46,24 @@
 }
 
 .box-especialidades {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 20px 0;
 }
 
-.box-especialidade{
-  border-radius: 3px;
-  box-shadow: 0px 1px 10px rgb(0 0 0 / 50%);
-  margin: 20px;
-  width: calc(100% / 3 - 40px);
+.box-especialidade {
+  border-radius: 8px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.box-especialidade:hover {
+  transform: translateY(-8px);
+  box-shadow: 0px 12px 20px rgba(0, 0, 0, 0.25);
 }
 
 .box-especialidade img {
@@ -71,31 +82,43 @@
 }
 
 .link-horarios {
-  background-color: #00cad1;
-  color: #fff;
+  background-color: var(--cor-primaria);
+  color: var(--cor-fundo);
   font-weight: 600;
   text-transform: uppercase;
   padding: 10px 20px;
   text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.link-horarios:hover {
+  background-color: var(--cor-texto-hover);
 }
 
 @media (max-width: 1024px) {
-  .box-visao-geral { height: 400px;}
+  .box-visao-geral {
+    height: 400px;
+  }
 }
 
 @media (max-width: 768px) {
-  .box-visao-geral { height: 300px;}
-  .box-sobre img { display: none;}
-  .box-especialidades {justify-content: center;}
-  .box-especialidade {
-    width: calc(100% / 2 - 40px);
+  .box-visao-geral {
+    height: 300px;
+  }
+  .box-sobre {
+    flex-direction: column;
+    text-align: center;
+  }
+  .box-sobre img {
+    display: none;
   }
 }
 
 @media (max-width: 425px) {
-  .box-visao-geral { height: 200px;}
-  .box-visao-geral h1 { font-size: 28px;}
-  .box-especialidade {
-    width: 100%;
+  .box-visao-geral {
+    height: 200px;
+  }
+  .box-visao-geral h1 {
+    font-size: 28px;
   }
 }

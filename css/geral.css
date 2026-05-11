@@ -1,93 +1,181 @@
-*{
-    box-sizing: border-box;
-    font-family: 'Source Sans Pro', sans-serif;
-  }
+:root {
+  --cor-primaria: #00cad1;
+  --cor-primaria-escura: #009fa5;
+  --cor-secundaria: #0d6e71;
+  --cor-texto: #0000008c;
+  --cor-texto-hover: #004b4c;
+  --cor-fundo: #fff;
+}
 
-  body {
-    margin: 0;
-    padding: 0;
-    background-color: #fff;
-  }
-  
-  main {
-    color: #0000008c;
-    margin-bottom: 60px;
-  }
+html {
+  scroll-behavior: smooth;
+}
 
-  .container {
-    max-width: 1024px;
-    margin: 0 auto;
-  }
+* {
+  box-sizing: border-box;
+  font-family: "Source Sans Pro", sans-serif;
+}
 
-  .container-titulo {
-    max-width: 600px;
-    margin: 0 auto;
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--cor-fundo);
+}
+
+main {
+  color: var(--cor-texto);
+  margin-bottom: 60px;
+}
+
+.container {
+  max-width: 1024px;
+  margin: 0 auto;
+}
+
+.container-titulo {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.container-titulo h2,
+.container-titulo h3 {
+  margin: 0;
+}
+
+.topo {
+  background-color: var(--cor-primaria);
+  width: 100%;
+}
+
+.topo .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 60px;
+  padding: 0 10px;
+  margin: 0 auto;
+}
+
+.topo-titulo {
+  font-weight: 600;
+  font-size: 28px;
+  color: var(--cor-fundo);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.topo-titulo a {
+  display: flex;
+}
+
+.topo-logo {
+  height: 60px;
+}
+
+.topo-links {
+  display: flex;
+}
+
+.topo-link {
+  padding: 10px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+}
+
+.topo-link:hover {
+  color: #004b4c;
+}
+
+.btn-menu-mobile {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--cor-fundo);
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@media (max-width: 425px) {
+  .topo .container {
+    flex-wrap: wrap;
+  }
+  .btn-menu-mobile {
+    display: block;
+  }
+  .topo-titulo {
+    margin: 10px 0;
+  }
+  .topo-links {
+    display: none;
+    width: 100%;
+    border-top: 1px solid var(--cor-primaria-escura);
+    flex-direction: column;
     text-align: center;
   }
-
-  .container-titulo h2, .container-titulo h3 {
-    margin:0;
+  .topo-links.aberto {
+    display: flex;
   }
+}
 
-    .topo {
-      background-color: #00cad1;
-      width: 100%;
-    }
+footer {
+  background-color: #0d6e71;
+  color: #fff;
+  padding: 20px;
+}
+footer .container {
+  text-align: center;
+}
 
-    .topo .container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      min-height: 60px;
-      padding: 0 10px;
-      margin: 0 auto;
-    }
-  
-    .topo-titulo {
-      font-weight: 600;
-      font-size: 28px;
-      color: #fff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+.btn-voltar-topo {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: var(--cor-primaria);
+  color: var(--cor-fundo);
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: bold;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+  z-index: 1000;
+}
 
-    .topo-titulo a { 
-      display: flex; 
-    }
-  
-    .topo-logo {
-      height: 60px;
-    }
-  
-    .topo-links{
-      display: flex;
-    }
+.btn-voltar-topo:hover {
+  background-color: var(--cor-texto-hover);
+  transform: scale(1.1);
+}
 
-    .topo-link{
-      padding: 10px;
-      text-decoration: none;
-      color: #fff;
-      font-weight: 600; 
-        
-    }
-    
-    .topo-link:hover {
-      color: #004b4c;
-    }
-  
-    @media (max-width: 425px) {
-      .topo .container { flex-direction: column; }
-      .topo-titulo { margin: 10px 0; }
-      .topo-links { width: 100%; border-top: 1px solid #009fa5; justify-content: space-around;}
-    }
+.btn-voltar-topo.mostrar {
+  opacity: 1;
+  visibility: visible;
+}
 
-    footer {
-      background-color: #0d6e71;
-      color: #fff;
-      padding: 20px;
-    }
-    footer .container {
-      text-align: center;
-    }
+/* Classes para a animação de scroll (Intersection Observer) */
+.animar-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.8s ease-out,
+    transform 0.8s ease-out;
+}
+
+.animar-scroll.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
